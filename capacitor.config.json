@@ -1,8 +1,0 @@
-{
-  "appId": "et.gov.csc.competency.examprep",
-  "appName": "የብቃት ፈተና ዝግጅት",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  }
-}
