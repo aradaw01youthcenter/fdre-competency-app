@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2942" />
+  <title>የብቃት ፈተና ዝግጅት | Competency Exam Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091B2C;
+      --accent: #1D63B8;
+      --accent-soft: #EBF3FD;
+      --gold: #D99B26;
+      --gold-soft: #FFF7E0;
+      --surface: #FFFFFF;
+      --muted-surface: #F4F6F9;
+      --reader-bg: #E6E8EC;
+      --text: #1E293B;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --ok: #059669;
+      --ok-soft: #ECFDF5;
+      --bad: #DC2626;
+      --bad-soft: #FEF2F2;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #CBD5E1;
+      color: var(--text);
+      font-family: 'Noto Sans Ethiopic', 'Inter', -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    .device-frame {
+      max-width: 480px;
+      margin: 0 auto;
+      height: 100dvh;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(9, 27, 44, 0.25);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: calc(10px + var(--safe-top)) 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .top-title {
+      min-width: 0;
+    }
+
+    .top-title h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-title span {
+      display: block;
+      font-size: 10px;
+      color: #CBD5E1;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Slide-out Catalog Drawer (Logos-style) */
+    .drawer-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 27, 44, 0.48);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-scrim.open {
+      display: block;
+    }
+
+    .catalog-drawer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 82%;
+      max-width: 340px;
+      background: var(--surface);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      box-shadow: 6px 0 24px rgba(9, 27, 44, 0.22);
+    }
+
+    .catalog-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: calc(14px + var(--safe-top)) 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head strong {
+      font-size: 14px;
+      display: block;
+    }
+
+    .drawer-head small {
+      font-size: 11px;
+      color: #CBD5E1;
+    }
+
+    .drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: calc(20px + var(--safe-bottom));
+    }
+
+    .group-label {
+      padding: 10px 14px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: var(--muted-surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .catalog-row {
+      width: 100%;
+      border: none;
+      background: var(--surface);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      border-bottom: 1px solid #F1F5F9;
+      font-family: inherit;
+    }
+
+    .catalog-row:active,
+    .catalog-row.active-row {
+      background: var(--accent-soft);
+    }
+
+    .row-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--muted-surface);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .row-icon.gold {
+      background: var(--gold-soft);
+      color: #9A6700;
+    }
+
+    .row-icon.blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .row-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: calc(68px + var(--safe-bottom));
+      background: var(--muted-surface);
+    }
+
+    .page {
+      display: none;
+      padding: 12px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .en-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hide-en .en-text {
+      display: none !important;
+    }
+
+    /* Study Catalog Cards inside Main Page */
+    .catalog-hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .chapter-list-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .chapter-header-btn {
+      width: 100%;
+      border: none;
+      background: var(--surface);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chapter-header-btn:active {
+      background: #F8FAFC;
+    }
+
+    .section-pill-list {
+      border-top: 1px solid var(--line);
+      background: #FAFBFC;
+      padding: 8px 12px 10px;
+    }
+
+    .section-row-btn {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .section-row-btn:first-child {
+      margin-top: 0;
+    }
+
+    /* Reader View */
+    .back-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-card.highlighted {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      border-left-color: var(--gold);
+    }
+
+    .hl-chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .topic-card.highlighted .hl-chip {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    /* Quiz & Scores */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--navy);
+      color: #FFFFFF;
+      margin-top: 10px;
+    }
+
+    .btn-primary.gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .choice-btn.picked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .score-box {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .score-big {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #E2E6EC;
+      border-top: 1px solid #CBD5E1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 5px 4px calc(7px + var(--safe-bottom));
+      z-index: 25;
+    }
+
+    .b-tab {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      padding: 4px 2px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .b-tab.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .b-tab span.glyph {
+      font-size: 16px;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+  <div class="device-frame" id="frame">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" onclick="openDrawer()" aria-label="Open Catalog Drawer">☰</button>
+        <div class="top-title">
+          <h1>የብቃት ማዕቀፍ ፈተና ዝግጅት</h1>
+          <span>Catalog • Highlights • Self-Test</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="langToggleBtn" onclick="toggleLang()">EN/አማ</button>
+        <button class="icon-btn" onclick="openDrawer()" aria-label="More Catalog Options">⋮</button>
+      </div>
+    </header>
+
+    <!-- Slide-Out Catalog Drawer -->
+    <div class="drawer-scrim" id="drawerScrim" onclick="closeDrawer()"></div>
+    <aside class="catalog-drawer" id="catalogDrawer">
+      <div class="drawer-head">
+        <div>
+          <strong>የጥናት ማውጫ (Catalog)</strong>
+          <small>FDRE Competency Framework</small>
+        </div>
+        <button class="icon-btn" onclick="closeDrawer()">✕</button>
+      </div>
+      <div class="drawer-scroll">
+        <div class="group-label">ዋና ክፍሎች (Study & Exam Tools)</div>
+        <button class="catalog-row active-row" onclick="jumpPage('catalog')">
+          <span class="row-icon blue">📚</span>
+          <span class="row-text">
+            <span class="row-title">የምዕራፎች ማውጫ</span>
+            <span class="row-sub">Chapters & Sections Catalog</span>
+          </span>
+          <span class="row-meta">4</span>
+        </button>
+        <button class="catalog-row" onclick="jumpPage('highlights')">
+          <span class="row-icon gold">🖍️</span>
+          <span class="row-text">
+            <span class="row-title">የተሰመሩ ርዕሶች</span>
+            <span class="row-sub">Highlighted Key Topics</span>
+          </span>
+          <span class="row-meta" id="drawerHlCount">0</span>
+        </button>
+        <button class="catalog-row" onclick="jumpPage('quiz')">
+          <span class="row-icon blue">📝</span>
+          <span class="row-text">
+            <span class="row-title">ራስን መፈተሻ (Self-Test)</span>
+            <span class="row-sub">Practice Quizzes & Mock Exams</span>
+          </span>
+          <span class="row-meta">▶</span>
+        </button>
+        <button class="catalog-row" onclick="jumpPage('scores')">
+          <span class="row-icon gold">🏆</span>
+          <span class="row-text">
+            <span class="row-title">የፈተና ውጤቶች</span>
+            <span class="row-sub">Scores & Attempt History</span>
+          </span>
+          <span class="row-meta" id="drawerAvgScore">0%</span>
+        </button>
+
+        <div class="group-label">ምዕራፎች (Chapters Catalog)</div>
+        <div id="drawerChapterList"></div>
+      </div>
+    </aside>
+
+    <!-- Scrollable Main Body -->
+    <main class="main-content">
+      <!-- PAGE 1: CATALOG -->
+      <section class="page active" id="page-catalog">
+        <div id="catalogHome">
+          <div class="catalog-hero">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;color:var(--navy);">የጥናት ካታሎግ (Study Catalog)</strong>
+              <span style="font-size:12px;font-weight:700;color:var(--accent);" id="readSummaryText">0% ተነቧል</span>
+            </div>
+            <div class="en-text" style="margin-top:2px;">Expand chapters, open sections, highlight key exam points, and take self-tests</div>
+            <div class="progress-bar"><div class="progress-fill" id="readProgressBar" style="width:0%"></div></div>
+          </div>
+          <div id="catalogAccordion"></div>
+        </div>
+
+        <div id="readerPanel" style="display:none;">
+          <button class="back-btn" onclick="backToCatalog()">← ወደ ማውጫ ተመለስ (Catalog)</button>
+          <div id="readerBody"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: HIGHLIGHTS -->
+      <section class="page" id="page-highlights">
+        <div class="card">
+          <strong style="font-size:14px;color:var(--navy);">የተሰመሩ ርዕሶች (Highlighted Exam Topics)</strong>
+          <div class="en-text">Key points you highlighted while reading chapters and sections</div>
+        </div>
+        <div id="highlightsList"></div>
+      </section>
+
+      <!-- PAGE 3: SELF-TEST -->
+      <section class="page" id="page-quiz">
+        <div class="card" id="quizSetup">
+          <strong style="font-size:14px;color:var(--navy);">ራስን መፈተሻ (Self-Test)</strong>
+          <div class="en-text">Select a chapter or full mixed test, answer questions, and check your score</div>
+          <select class="select-input" id="quizFilterSelect">
+            <option value="all">ሁሉም ምዕራፎች (Full Mixed Practice Test)</option>
+            <option value="ch1">ምዕራፍ 1: የማዕቀፉ መግቢያና የሥራ ፈርጆች</option>
+            <option value="ch2">ምዕራፍ 2: የሥራ (Work) ብቃት ምድብ</option>
+            <option value="ch3">ምዕራፍ 3: የሰው (People) ብቃት ምድብ</option>
+            <option value="ch4">ምዕራፍ 4: የውጤት (Result) ብቃት ምድብ</option>
+          </select>
+          <button class="btn-primary gold" onclick="beginQuiz()">▶ ፈተና ጀምር (Start Self-Test)</button>
+        </div>
+
+        <div id="quizStage" style="display:none;"></div>
+        <div id="quizOutcome" style="display:none;"></div>
+      </section>
+
+      <!-- PAGE 4: SCORES -->
+      <section class="page" id="page-scores">
+        <div class="score-box">
+          <div style="font-size:12px;color:#CBD5E1;">አማካይ የፈተና ውጤት (Average Score)</div>
+          <div class="score-big" id="avgScoreBanner">0%</div>
+          <div style="font-size:12px;" id="totalAttemptsText">0 ፈተናዎች ተወስደዋል</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;color:var(--navy);">የፈተና ውጤት ዝርዝር (Score History)</strong>
+            <button class="hl-chip" onclick="resetScores()">አጽዳ</button>
+          </div>
+          <div id="scoreRows" style="margin-top:8px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-bar">
+      <button class="b-tab active" data-page="catalog" onclick="jumpPage('catalog')">
+        <span class="glyph">📖</span>
+        <span>ማውጫ</span>
+      </button>
+      <button class="b-tab" data-page="highlights" onclick="jumpPage('highlights')">
+        <span class="glyph">🖍️</span>
+        <span>ድምቀት</span>
+      </button>
+      <button class="b-tab" data-page="quiz" onclick="jumpPage('quiz')">
+        <span class="glyph">📝</span>
+        <span>ፈተና</span>
+      </button>
+      <button class="b-tab" data-page="scores" onclick="jumpPage('scores')">
+        <span class="glyph">🏆</span>
+        <span>ውጤት</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const CATALOG_DATA = [
+      {
+        id: 'ch1',
+        label: 'ምዕራፍ 1',
+        titleAm: 'የማዕቀፉ መግቢያ፣ የሥራ ፈርጆችና የምዘና መርሆዎች',
+        titleEn: 'Framework Overview, Job Categories & Assessment Context',
+        sections: [
+          {
+            id: 's1_1',
+            title: 'ክፍል 1.1 — የባህርያዊ ብቃት ማዕቀፍ ዓላማና መዋቅር',
+            topics: [
+              {
+                id: 'tp1_1',
+                titleAm: 'በተግባራዊ ብቃት ላይ የተመሰረተ የሰው ሀብት አስተዳደር',
+                titleEn: 'Behavioral competency-based recruitment, promotion, appraisal & training',
+                summary: 'የኢፌዴሪ ሲቪል ሰርቪስ ኮሚሽን (መስከረም 2017 ዓ.ም.) ማዕቀፍ የሰራተኛውን ብቃት ከትምህርት ማስረጃ በተጨማሪ በተግባር በሚታዩ ባህርያት ይለካል።'
+              },
+              {
+                id: 'tp1_2',
+                titleAm: 'ውጤታማ እና ውጤታማ ያልሆነ ባህርያዊ አመላካቾች',
+                titleEn: 'Effective vs. Ineffective indicators, measurement methods & context',
+                summary: 'እያንዳንዱ ብቃት በየደረጃው ውጤታማ (Effective) እና ውጤታማ ያልሆነ (Ineffective) ባህርያትን፣ የመለኪያ ዘዴዎችን (360°፣ ቃለ-መጠይቅ፣ የጉዳይ ጥናት) እና የምዘና አውድን ይገልጻል።'
+              }
+            ]
+          },
+          {
+            id: 's1_2',
+            title: 'ክፍል 1.2 — የሥራ ፈርጆች (ቴክኒሽያን፣ ፕሮፌሽናል፣ ሥራ መሪ)',
+            topics: [
+              {
+                id: 'tp1_3',
+                titleAm: 'የደረጃዎች ክፍፍልና የሚጠበቁ ብቃቶች ብዛት',
+                titleEn: 'Technician (1–4: 11 units), Professional (5–7: 12 units), Leader (I–III: 15 units)',
+                summary: 'ቴክኒሽያን (ደረጃ 1–4) 11 ብቃቶችን፣ ፕሮፌሽናል (ደረጃ 5–7) 12 ብቃቶችን፣ እና ሥራ መሪ (I–III) ሁሉንም 15 የብቃት አሃዶች ይሸፍናሉ።'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ch2',
+        label: 'ምዕራፍ 2',
+        titleAm: 'የሥራ (Work) ብቃት ምድብ — 4 አሃዶች',
+        titleEn: 'Work Cluster — Strategic Thinking, Innovation, Market & Stakeholder Leadership',
+        sections: [
+          {
+            id: 's2_1',
+            title: 'ክፍል 2.1 — ስትራቴጂያዊ አስተሳሰብና ፈጠራ',
+            topics: [
+              {
+                id: 'tp2_1',
+                titleAm: 'ስትራቴጂያዊ አስተሳሰብ (ፕሮፌሽናል 5–7 እና ሥራ መሪ I–III)',
+                titleEn: 'Forecasting future direction & aligning work with long-term vision',
+                summary: 'ውስጣዊና ውጫዊ ሁኔታዎችን በመተንተን የረጅም ጊዜ አቅጣጫን መተንበይና በመረጃ የተደገፈ ስልታዊ ውሳኔ መስጠት ነው።'
+              },
+              {
+                id: 'tp2_2',
+                titleAm: 'ፈጠራ (ለሁሉም ፈርጆች)',
+                titleEn: 'Generating new ideas, adopting technology & improving workflows',
+                summary: 'የሥራ ቅልጥፍናንና የአገልግሎት ጥራትን ለማሳደግ አዳዲስ የአሰራር ዘዴዎችንና ቴክኖሎጂዎችን መጠቀም ነው።'
+              }
+            ]
+          },
+          {
+            id: 's2_2',
+            title: 'ክፍል 2.2 — የገበያ ግንባታና የባለሚና አመራር (ለሥራ መሪ ብቻ)',
+            topics: [
+              {
+                id: 'tp2_3',
+                titleAm: 'የገበያ ግንባታና የባለሚና አመራር',
+                titleEn: 'Market/resource building & coordinating internal/external stakeholders',
+                summary: 'የገበያ ግንባታ የፍላጎት ዳሰሳና የሀብት ማፈላለግን ሲይዝ፣ የባለሚና አመራር ከባለድርሻ አካላት ጋር ቅንጅትና መግባባት ይፈጥራል።'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ch3',
+        label: 'ምዕራፍ 3',
+        titleAm: 'የሰው (People) ብቃት ምድብ — 6 አሃዶች',
+        titleEn: 'People Cluster — Communication, Teamwork, EI, Ethics, Diversity & Empowerment',
+        sections: [
+          {
+            id: 's3_1',
+            title: 'ክፍል 3.1 — ተግባቦት፣ የቡድን ሥራና ራኅሮታዊ ብስለት',
+            topics: [
+              {
+                id: 'tp3_1',
+                titleAm: 'ንቁ ማዳመጥ፣ ትብብርና ስሜታዊ ቁጥጥር',
+                titleEn: 'Active listening, collaborative teamwork & emotional regulation under pressure',
+                summary: 'ግልጽ መረጃ መስጠት፣ እውቀት ማጋራትና በጫና ጊዜ ስሜትን ተቆጣጥሮ በእርጋታ ምላሽ መስጠት ቁልፍ ባህርያት ናቸው።'
+              }
+            ]
+          },
+          {
+            id: 's3_2',
+            title: 'ክፍል 3.2 — ሥነ-ምግባር፣ ብዝሃነትና መብቃት',
+            topics: [
+              {
+                id: 'tp3_2',
+                titleAm: 'ታማኝነት፣ አካታች አገልግሎትና ቀጣይነት ያለው መማር',
+                titleEn: 'Integrity/anti-corruption, inclusive service & empowering others',
+                summary: 'ጸረ-ሙስና አቋም፣ ለአካል ጉዳተኞችና ለሁሉም ዜጋ እኩል አገልግሎት መስጠት፣ እንዲሁም ሌሎችን ማብቃትና ማበረታታት ይካተታሉ።'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ch4',
+        label: 'ምዕራፍ 4',
+        titleAm: 'የውጤት (Result) ብቃት ምድብ — 5 አሃዶች',
+        titleEn: 'Result Cluster — Service, Time, Value Addition, Accountability & Leadership',
+        sections: [
+          {
+            id: 's4_1',
+            title: 'ክፍል 4.1 — አገልጋይነት፣ የጊዜ አጠቃቀም፣ እሴት ጨማሪ ሥራና ኃላፊነት',
+            topics: [
+              {
+                id: 'tp4_1',
+                titleAm: 'ተገልጋይ ተኮርነት፣ የጊዜ ገደብ ማክበርና የተጠያቂነት ስሜት',
+                titleEn: 'Timely citizen service, resource thrift, value creation & owning mistakes',
+                summary: 'ተገልጋይን ሳያጉላሉ ማገልገል፣ የሥራ ሰዓትንና በጀትን በቁጠባ መጠቀም፣ ከሂደት ይልቅ ውጤት ማምጣት እና ለስህተት ኃላፊነት መውሰድ ናቸው።'
+              }
+            ]
+          },
+          {
+            id: 's4_2',
+            title: 'ክፍል 4.2 — መሪነት (ለሥራ መሪ ደረጃ I–III)',
+            topics: [
+              {
+                id: 'tp4_2',
+                titleAm: 'ራዕይን ወደ ተግባር መቀየርና ለውጥን መምራት',
+                titleEn: 'Translating vision into action, decisive leadership & institutional reform',
+                summary: 'ወቅታዊ ውሳኔ መስጠት፣ ሠራተኞችን ማነሳሳትና ተቋማዊ ግቦችን በውጤት ማሳካት የመሪነት ማዕከል ነው።'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_BANK = [
+      {
+        ch: 'ch1',
+        q: 'በማዕቀፉ መሰረት ሥራ መሪ (Leader I–III) በስንት የባህርያዊ ብቃት አሃዶች ይመዘናል?',
+        opts: ['11 አሃዶች', '12 አሃዶች', '15 አሃዶች', '10 አሃዶች'],
+        ans: 2,
+        exp: 'ሥራ መሪ (I–III) በማዕቀፉ ውስጥ ያሉትን ሁሉንም 15 የብቃት አሃዶች ይሸፍናል።'
+      },
+      {
+        ch: 'ch2',
+        q: 'ለ«ሥራ መሪ» ብቻ የተለዩ የሥራ (Work) ብቃት አሃዶች የትኞቹ ናቸው?',
+        opts: ['ፈጠራ እና የቡድን ሥራ', 'የገበያ ግንባታ እና የባለሚና አመራር', 'የጊዜ አጠቃቀም እና አገልጋይነት', 'ኃላፊነት እና ሥነ-ምግባር'],
+        ans: 1,
+        exp: 'የገበያ ግንባታ እና የባለሚና አመራር ለሥራ መሪ (I–III) የተለዩ የሥራ ምድብ ብቃቶች ናቸው።'
+      },
+      {
+        ch: 'ch2',
+        q: '«ስትራቴጂያዊ አስተሳሰብ» ለየትኞቹ የሥራ ፈርጆች ተቀምጧል?',
+        opts: ['ቴክኒሽያን ብቻ', 'ፕሮፌሽናል እና ሥራ መሪ', 'ሁሉም ፈርጆች', 'ቴክኒሽያን እና ፕሮፌሽናል'],
+        ans: 1,
+        exp: 'ስትራቴጂያዊ አስተሳሰብ ለፕሮፌሽናል (5–7) እና ለሥራ መሪ (I–III) የተካተተ የሥራ ብቃት ነው።'
+      },
+      {
+        ch: 'ch3',
+        q: 'በከፍተኛ የሥራ ጫና ወቅት ራስን ማረጋጋትና የሌሎችን ስሜት መረዳት የየትኛው ብቃት መገለጫ ነው?',
+        opts: ['ራኅሮታዊ ብስለት', 'የጊዜ አጠቃቀም', 'የገበያ ግንባታ', 'እሴት ጨማሪ ሥራ'],
+        ans: 0,
+        exp: 'ራኅሮታዊ ብስለት የራስንና የሌሎችን ስሜት ማስተዋልና በጫና ጊዜ የተረጋጋ ምላሽ መስጠት ነው።'
+      },
+      {
+        ch: 'ch4',
+        q: 'ተገልጋይን ሳያጉላሉ ማገልገል፣ ሀብትን በቁጠባ መጠቀምና ለስህተት ኃላፊነት መውሰድ በየትኛው ምድብ ይገኛሉ?',
+        opts: ['ሰው (People)', 'ውጤት (Result)', 'ሥራ (Work)', 'መግቢያ'],
+        ans: 1,
+        exp: 'አገልጋይነት፣ የጊዜ አጠቃቀም፣ እሴት ጨማሪ ሥራ፣ ኃላፊነትን መወጣትና መሪነት በ«ውጤት (Result)» ምድብ ስር ናቸው።'
+      }
+    ];
+
+    let expandedCh = { ch1: true, ch2: false, ch3: false, ch4: false };
+    let readIds = JSON.parse(localStorage.getItem('v3_read') || '[]');
+    let hlIds = JSON.parse(localStorage.getItem('v3_hl') || '[]');
+    let scores = JSON.parse(localStorage.getItem('v3_scores') || '[]');
+    let activeQuiz = [];
+    let pickedAns = {};
+    let quizTitle = '';
+    let showEn = true;
+
+    function persist() {
+      localStorage.setItem('v3_read', JSON.stringify(readIds));
+      localStorage.setItem('v3_hl', JSON.stringify(hlIds));
+      localStorage.setItem('v3_scores', JSON.stringify(scores));
+      syncBadges();
+    }
+
+    function syncBadges() {
+      document.getElementById('drawerHlCount').textContent = hlIds.length;
+      const avg = scores.length ? Math.round(scores.reduce((s, x) => s + x.pct, 0) / scores.length) : 0;
+      document.getElementById('drawerAvgScore').textContent = `${avg}%`;
+    }
+
+    function openDrawer() {
+      document.getElementById('drawerScrim').classList.add('open');
+      document.getElementById('catalogDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerScrim').classList.remove('open');
+      document.getElementById('catalogDrawer').classList.remove('open');
+    }
+
+    function toggleLang() {
+      showEn = !showEn;
+      document.getElementById('frame').classList.toggle('hide-en', !showEn);
+      document.getElementById('langToggleBtn').textContent = showEn ? 'EN/አማ' : 'አማ';
+    }
+
+    function jumpPage(pageName) {
+      closeDrawer();
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageName).classList.add('active');
+      document.querySelectorAll('.b-tab').forEach(b => b.classList.toggle('active', b.dataset.page === pageName));
+      if (pageName === 'catalog') renderCatalog();
+      if (pageName === 'highlights') renderHighlights();
+      if (pageName === 'scores') renderScores();
+    }
+
+    function allTopics() {
+      const out = [];
+      CATALOG_DATA.forEach(ch => {
+        ch.sections.forEach(sec => {
+          sec.topics.forEach(tp => out.push({ ...tp, chId: ch.id, chLabel: ch.label, secTitle: sec.title }));
+        });
+      });
+      return out;
+    }
+
+    function renderDrawerChapters() {
+      document.getElementById('drawerChapterList').innerHTML = CATALOG_DATA.map(ch => `
+        <button class="catalog-row" onclick="jumpPage('catalog'); openSection('${ch.id}', '${ch.sections[0].id}')">
+          <span class="row-icon">📖</span>
+          <span class="row-text">
+            <span class="row-title">${ch.label}: ${ch.titleAm}</span>
+            <span class="row-sub">${ch.sections.length} ክፍሎች • ${ch.titleEn}</span>
+          </span>
+          <span class="row-meta">›</span>
+        </button>
+      `).join('');
+    }
+
+    function renderCatalog() {
+      const topics = allTopics();
+      const pct = topics.length ? Math.round((readIds.length / topics.length) * 100) : 0;
+      document.getElementById('readSummaryText').textContent = `${pct}% ተነቧል (${readIds.length}/${topics.length})`;
+      document.getElementById('readProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('catalogAccordion').innerHTML = CATALOG_DATA.map(ch => {
+        const isOpen = !!expandedCh[ch.id];
+        return `
+          <div class="chapter-list-card">
+            <button class="chapter-header-btn" onclick="toggleChapterExpand('${ch.id}')">
+              <div style="min-width:0;">
+                <span style="font-size:11px;font-weight:700;color:var(--accent);">${ch.label} • ${ch.sections.length} ክፍሎች</span>
+                <div style="font-size:14px;font-weight:700;color:var(--navy);margin-top:2px;">${ch.titleAm}</div>
+                <div class="en-text">${ch.titleEn}</div>
+              </div>
+              <span style="font-size:14px;color:var(--muted);flex-shrink:0;">${isOpen ? '▾' : '▸'}</span>
+            </button>
+            ${isOpen ? `
+              <div class="section-pill-list">
+                ${ch.sections.map(sec => `
+                  <button class="section-row-btn" onclick="openSection('${ch.id}', '${sec.id}')">
+                    <span>${sec.title}</span>
+                    <span>ክፈት ›</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleChapterExpand(chId) {
+      expandedCh[chId] = !expandedCh[chId];
+      renderCatalog();
+    }
+
+    function openSection(chId, secId) {
+      const ch = CATALOG_DATA.find(c => c.id === chId);
+      if (!ch) return;
+      const sec = ch.sections.find(s => s.id === secId) || ch.sections[0];
+
+      document.getElementById('catalogHome').style.display = 'none';
+      document.getElementById('readerPanel').style.display = 'block';
+
+      document.getElementById('readerBody').innerHTML = `
+        <div class="card">
+          <span style="font-size:11px;font-weight:700;color:var(--accent);">${ch.label}</span>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);margin-top:2px;">${sec.title}</div>
+          <div class="en-text" style="margin-top:2px;">${ch.titleEn}</div>
+        </div>
+        ${sec.topics.map(tp => {
+          const isHl = hlIds.includes(tp.id);
+          return `
+            <div class="topic-card ${isHl ? 'highlighted' : ''}" onclick="markTopicRead('${tp.id}')">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div style="font-size:13px;font-weight:700;color:var(--navy);">${tp.titleAm}</div>
+                <button class="hl-chip" onclick="event.stopPropagation(); toggleTopicHighlight('${tp.id}', '${chId}', '${sec.id}')">
+                  ${isHl ? '★ ተሰምሯል' : '☆ አድምቅ'}
+                </button>
+              </div>
+              <div class="en-text" style="margin-top:2px;">${tp.titleEn}</div>
+              <p style="font-size:13px;line-height:1.55;margin:8px 0 0;color:#334155;">${tp.summary}</p>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function backToCatalog() {
+      document.getElementById('readerPanel').style.display = 'none';
+      document.getElementById('catalogHome').style.display = 'block';
+      renderCatalog();
+    }
+
+    function markTopicRead(id) {
+      if (!readIds.includes(id)) {
+        readIds.push(id);
+        persist();
+      }
+    }
+
+    function toggleTopicHighlight(id, chId, secId) {
+      markTopicRead(id);
+      if (hlIds.includes(id)) {
+        hlIds = hlIds.filter(x => x !== id);
+      } else {
+        hlIds.push(id);
+      }
+      persist();
+      openSection(chId, secId);
+    }
+
+    function renderHighlights() {
+      const items = allTopics().filter(t => hlIds.includes(t.id));
+      const el = document.getElementById('highlightsList');
+      if (!items.length) {
+        el.innerHTML = `<div class="card"><p style="font-size:13px;color:var(--muted);margin:0;">የተሰመሩ ርዕሶች የሉም። ማንኛውንም ክፍል ከፍተው «☆ አድምቅ» ይጫኑ።</p></div>`;
+        return;
+      }
+      el.innerHTML = items.map(t => `
+        <div class="card" style="background:var(--gold-soft);border-color:var(--gold);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:11px;font-weight:700;color:#9A6700;">${t.chLabel}</span>
+            <button class="hl-chip" onclick="removeHl('${t.id}')">አንሳ</button>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--navy);margin-top:4px;">${t.titleAm}</div>
+          <div class="en-text">${t.titleEn}</div>
+          <p style="font-size:13px;line-height:1.5;margin:6px 0 0;">${t.summary}</p>
+        </div>
+      `).join('');
+    }
+
+    function removeHl(id) {
+      hlIds = hlIds.filter(x => x !== id);
+      persist();
+      renderHighlights();
+    }
+
+    function beginQuiz() {
+      const sel = document.getElementById('quizFilterSelect');
+      const scope = sel.value;
+      quizTitle = sel.options[sel.selectedIndex].text;
+      activeQuiz = scope === 'all' ? [...QUIZ_BANK] : QUIZ_BANK.filter(q => q.ch === scope);
+      if (!activeQuiz.length) activeQuiz = [...QUIZ_BANK];
+      pickedAns = {};
+
+      document.getElementById('quizSetup').style.display = 'none';
+      document.getElementById('quizOutcome').style.display = 'none';
+      const stage = document.getElementById('quizStage');
+      stage.style.display = 'block';
+
+      stage.innerHTML = `
+        <div class="card">
+          <strong style="font-size:13px;color:var(--navy);">${quizTitle}</strong>
+          <div class="en-text">${activeQuiz.length} multiple-choice questions</div>
+        </div>
+        ${activeQuiz.map((q, qi) => `
+          <div class="card">
+            <div style="font-size:11px;font-weight:700;color:var(--muted);">ጥያቄ ${qi + 1} / ${activeQuiz.length}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--navy);margin-top:4px;">${q.q}</div>
+            ${q.opts.map((op, oi) => `
+              <button class="choice-btn ${pickedAns[qi] === oi ? 'picked' : ''}" id="c_${qi}_${oi}" onclick="pickChoice(${qi}, ${oi})">
+                ${String.fromCharCode(65 + oi)}. ${op}
+              </button>
+            `).join('')}
+          </div>
+        `).join('')}
+        <button class="btn-primary" onclick="finishQuiz()">✅ ውጤት ይመልከቱ (Submit Test)</button>
+      `;
+    }
+
+    function pickChoice(qi, oi) {
+      pickedAns[qi] = oi;
+      activeQuiz[qi].opts.forEach((_, idx) => {
+        const b = document.getElementById(`c_${qi}_${idx}`);
+        if (b) b.classList.toggle('picked', idx === oi);
+      });
+    }
+
+    function finishQuiz() {
+      let right = 0;
+      activeQuiz.forEach((q, i) => {
+        if (pickedAns[i] === q.ans) right++;
+      });
+      const pct = Math.round((right / activeQuiz.length) * 100);
+      scores.unshift({
+        title: quizTitle,
+        ratio: `${right}/${activeQuiz.length}`,
+        pct,
+        date: new Date().toLocaleDateString()
+      });
+      persist();
+
+      document.getElementById('quizStage').style.display = 'none';
+      const out = document.getElementById('quizOutcome');
+      out.style.display = 'block';
+
+      out.innerHTML = `
+        <div class="score-box">
+          <div style="font-size:12px;color:#CBD5E1;">የፈተና ውጤት (Your Score)</div>
+          <div class="score-big">${pct}%</div>
+          <div style="font-size:12px;">${right} ከ ${activeQuiz.length} በትክክል ተመልሰዋል</div>
+        </div>
+        ${activeQuiz.map((q, i) => {
+          const ok = pickedAns[i] === q.ans;
+          return `
+            <div class="card">
+              <span style="font-size:11px;font-weight:700;color:${ok ? 'var(--ok)' : 'var(--bad)'};">${ok ? '✓ ትክክል' : '✕ ስህተት'}</span>
+              <div style="font-size:13px;font-weight:700;margin-top:4px;">${i + 1}. ${q.q}</div>
+              <div style="font-size:12px;margin-top:5px;"><strong>መልስ:</strong> ${q.opts[q.ans]}</div>
+              <p style="font-size:12px;color:#475569;margin:5px 0 0;">${q.exp}</p>
+            </div>
+          `;
+        }).join('')}
+        <button class="btn-primary gold" onclick="beginQuiz()">↻ እንደገና ይሞክሩ</button>
+        <button class="btn-primary" onclick="resetQuizSetup()">ምዕራፍ ይቀይሩ</button>
+      `;
+    }
+
+    function resetQuizSetup() {
+      document.getElementById('quizOutcome').style.display = 'none';
+      document.getElementById('quizStage').style.display = 'none';
+      document.getElementById('quizSetup').style.display = 'block';
+    }
+
+    function renderScores() {
+      const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b.pct, 0) / scores.length) : 0;
+      document.getElementById('avgScoreBanner').textContent = `${avg}%`;
+      document.getElementById('totalAttemptsText').textContent = `${scores.length} ፈተናዎች ተወስደዋል`;
+
+      const box = document.getElementById('scoreRows');
+      if (!scores.length) {
+        box.innerHTML = `<p style="font-size:13px;color:var(--muted);margin:0;">ገና የፈተና ውጤት የለም።</p>`;
+        return;
+      }
+      box.innerHTML = scores.map(s => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #F1F5F9;">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--navy);">${s.title}</div>
+            <div style="font-size:11px;color:var(--muted);">${s.date} • ${s.ratio}</div>
+          </div>
+          <span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:${s.pct >= 70 ? 'var(--ok-soft)' : 'var(--gold-soft)'};color:${s.pct >= 70 ? 'var(--ok)' : '#9A6700'};">${s.pct}%</span>
+        </div>
+      `).join('');
+    }
+
+    function resetScores() {
+      scores = [];
+      persist();
+      renderScores();
+    }
+
+    renderDrawerChapters();
+    renderCatalog();
+    renderScores();
+    syncBadges();
+  </script>
+</body>
+</html>
