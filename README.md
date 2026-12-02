@@ -7,5 +7,5 @@ Mobile-first study and self-testing app modeled after clean study-catalog naviga
 - **Topic Highlighting While Reading:** Tap any topic inside a chapter or section to highlight/bookmark key exam concepts and review them in one place.
 - **Self-Tests & Score Analytics:** Take chapter-specific or full mock quizzes, see instant explanations, and track your average and per-attempt scores.
 
-
-<!-- Android release-signing workflow trigger -->
+## Android release signing
+The Android workflow checks the repository's permanent signing secrets and builds a signed release APK when all four are configured.
