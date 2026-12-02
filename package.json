@@ -1,6 +1,6 @@
 {
-  "name": "fdre-competency-exam-prep",
-  "version": "3.0.0",
+  "name": "fdre-behavioral-competency-preparation",
+  "version": "3.1.0",
   "description": "FDRE Civil Service Behavioral Competency Framework Exam Preparation Mobile App",
   "scripts": {
     "sync": "npx cap sync"
