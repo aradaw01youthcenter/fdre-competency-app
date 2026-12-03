@@ -34,6 +34,33 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Generate branded launcher and adaptive icons (replace Capacitor defaults)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick
+          RES=android/app/src/main/res
+          mkdir -p "$RES/mipmap-anydpi-v26" "$RES/values"
+          for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            density=${spec%%:*}; px=${spec##*:}; dir="$RES/mipmap-$density"; mkdir -p "$dir"
+            convert -background none assets/app-icon.svg -resize ${px}x${px} "$dir/ic_launcher.png"
+            cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+          done
+          for spec in mdpi:108 hdpi:162 xhdpi:216 xxhdpi:324 xxxhdpi:432; do
+            density=${spec%%:*}; px=${spec##*:}; dir="$RES/mipmap-$density"; mkdir -p "$dir"
+            convert -background none assets/app-icon-foreground.svg -resize ${px}x${px} "$dir/ic_launcher_foreground.png"
+          done
+          cat > "$RES/values/app_icon_colors.xml" <<'XML'
+          <resources><color name="app_icon_background">#0F2942</color></resources>
+          XML
+          for name in ic_launcher ic_launcher_round; do
+            cat > "$RES/mipmap-anydpi-v26/$name.xml" <<XML
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/app_icon_background" />
+              <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+          </adaptive-icon>
+          XML
+          done
+
       - name: Build debug APK for testing
         run: |
           cd android
