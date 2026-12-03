@@ -551,6 +551,22 @@
       line-height: 1.1;
     }
   </style>
+<style>
+/* First-run two-page profile and appearance wizard */
+.onboard-backdrop{position:fixed;inset:0;z-index:99999;background:rgba(5,18,31,.78);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.onboard-card{width:min(100%,440px);background:#fff;color:#172b40;border-radius:22px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.35);max-height:94dvh;overflow:auto}
+.onboard-kicker{font-size:11px;letter-spacing:.08em;color:#1d63b8;font-weight:800;text-transform:uppercase}
+.onboard-title{font-size:22px;line-height:1.35;margin:8px 0 6px;color:#0f2942;font-weight:800}
+.onboard-desc{font-size:13px;color:#64748b;line-height:1.6;margin:0 0 20px}
+.onboard-field{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}
+.onboard-input,.onboard-select{width:100%;padding:13px 12px;border:1px solid #d5deea;border-radius:12px;background:#f8fafc;font:inherit;font-size:14px;color:#172b40;outline-color:#1d63b8}
+.onboard-actions{display:flex;gap:10px;margin-top:22px}.onboard-btn{flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;cursor:pointer;background:#0f2942;color:#fff}.onboard-btn.secondary{background:#eef2f7;color:#334155}
+.onboard-progress{height:5px;background:#e8edf3;border-radius:99px;overflow:hidden;margin:16px 0 22px}.onboard-progress span{display:block;height:100%;background:#d99b26;width:50%}
+.onboard-option{display:flex;align-items:center;gap:10px;border:1px solid #dbe3ed;padding:12px;border-radius:12px;margin:9px 0;font-size:13px;font-weight:600}
+body.app-dark{--surface:#111c2b;--muted-surface:#1b293b;--reader-bg:#0b1420;--text:#e5edf7;--muted:#a8b6c8;--line:#304257;--accent-soft:#172d46;--gold-soft:#352b17}
+body.app-dark .device-frame{background:var(--surface);color:var(--text)}body.app-dark .card,body.app-dark .chapter-card,body.app-dark .section-card{background:#182638!important;color:#e5edf7!important;border-color:#304257!important}
+body.app-dark p,body.app-dark .muted{color:#b8c5d5}body.app-dark .onboard-card{background:#fff;color:#172b40}
+</style>
 </head>
 <body>
   <div class="device-frame" id="frame">
@@ -1199,5 +1215,35 @@
     renderScores();
     syncBadges();
   </script>
+
+<div id="firstRunWizard" class="onboard-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+ <div class="onboard-card">
+  <div class="onboard-kicker" id="wizardStepLabel">STEP 1 OF 2 · PERSONAL PROFILE</div><div class="onboard-progress"><span id="wizardProgress"></span></div>
+  <section id="wizardPersonal"><h2 class="onboard-title" id="wizardTitle">Welcome — tell us about yourself</h2><p class="onboard-desc">Your profile is saved on this device and helps personalize your learning experience.</p>
+   <label class="onboard-field" for="profileName">Full name</label><input class="onboard-input" id="profileName" autocomplete="name" maxlength="80" placeholder="Enter your name" required>
+   <label class="onboard-field" for="profileRole">Your current status</label><select class="onboard-select" id="profileRole"><option value="Candidate">Civil service candidate</option><option value="Civil servant">Currently a civil servant</option><option value="Both">Civil servant preparing for assessment</option></select>
+   <label class="onboard-field" for="profileGoal">Main learning goal</label><select class="onboard-select" id="profileGoal"><option value="Prepare for competency assessment">Prepare for competency assessment</option><option value="Improve workplace competencies">Improve workplace competencies</option><option value="Study the competency framework">Study the competency framework</option></select>
+   <div class="onboard-actions"><button class="onboard-btn" onclick="wizardNext()">Continue to appearance →</button></div>
+  </section>
+  <section id="wizardAppearance" style="display:none"><h2 class="onboard-title">Make the app comfortable to read</h2><p class="onboard-desc">Choose the appearance now. You can change these preferences later in Settings.</p>
+   <label class="onboard-field" for="profileTheme">Theme</label><select class="onboard-select" id="profileTheme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">Follow device (light/dark)</option></select>
+   <label class="onboard-field" for="profileFont">Reading font</label><select class="onboard-select" id="profileFont"><option value="Noto Sans Ethiopic">Noto Sans Ethiopic</option><option value="Inter">Inter (Latin)</option><option value="serif">Serif</option><option value="system">System default</option></select>
+   <label class="onboard-field" for="profileFontSize">Text size <span id="profileFontSizeLabel">100%</span></label><input id="profileFontSize" class="onboard-input" type="range" min="85" max="135" step="5" value="100" oninput="document.getElementById('profileFontSizeLabel').textContent=this.value+'%'">
+   <div class="onboard-actions"><button class="onboard-btn secondary" onclick="wizardBack()">← Back</button><button class="onboard-btn" onclick="wizardFinish()">Save & start studying</button></div>
+  </section>
+ </div>
+</div>
+<script>
+(function(){
+ const wizard=document.getElementById('firstRunWizard');
+ function applyPrefs(p){const root=document.documentElement;root.style.setProperty('--user-font-family',p.font==='serif'?'Georgia, serif':p.font==='system'?'system-ui, sans-serif':p.font==='Inter'?'Inter, sans-serif':"'Noto Sans Ethiopic', sans-serif");root.style.setProperty('--user-font-scale',(Number(p.size||100)/100));document.body.classList.toggle('app-dark',p.theme==='dark'||(p.theme==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches));document.body.style.fontFamily='var(--user-font-family)';document.body.style.fontSize='calc(14px * var(--user-font-scale,1))';}
+ window.wizardNext=function(){if(!document.getElementById('profileName').value.trim()){document.getElementById('profileName').focus();alert('Please enter your name to continue.');return;}document.getElementById('wizardPersonal').style.display='none';document.getElementById('wizardAppearance').style.display='block';document.getElementById('wizardStepLabel').textContent='STEP 2 OF 2 · APPEARANCE';document.getElementById('wizardProgress').style.width='100%';};
+ window.wizardBack=function(){document.getElementById('wizardAppearance').style.display='none';document.getElementById('wizardPersonal').style.display='block';document.getElementById('wizardStepLabel').textContent='STEP 1 OF 2 · PERSONAL PROFILE';document.getElementById('wizardProgress').style.width='50%';};
+ window.wizardFinish=function(){const p={name:document.getElementById('profileName').value.trim(),role:document.getElementById('profileRole').value,goal:document.getElementById('profileGoal').value,theme:document.getElementById('profileTheme').value,font:document.getElementById('profileFont').value,size:document.getElementById('profileFontSize').value};if(!p.name){wizardBack();return;}try{localStorage.setItem('fdre_user_profile_v1',JSON.stringify(p));localStorage.setItem('fdre_appearance_v1',JSON.stringify({theme:p.theme,font:p.font,size:p.size}));}catch(e){}applyPrefs(p);wizard.style.display='none';};
+ function init(){let p=null;try{p=JSON.parse(localStorage.getItem('fdre_user_profile_v1')||'null');}catch(e){}let a=null;try{a=JSON.parse(localStorage.getItem('fdre_appearance_v1')||'null');}catch(e){}if(a)applyPrefs(a);if(!p){wizard.style.display='flex';}else{document.getElementById('profileName').value=p.name||'';}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body>
 </html>
